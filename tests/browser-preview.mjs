@@ -65,7 +65,7 @@ try {
       body: 'window.NEWS_FEED_CONFIG = Object.freeze({ apiUrl: "https://example.supabase.co/rest/v1/public_news_feed", apiKey: "sb_publishable_test" });'
     });
   });
-  await page.route("https://example.supabase.co/rest/v1/public_news_feed", async (route) => {
+  await page.route("**/rest/v1/public_news_feed*", async (route) => {
     const request = route.request();
     if (request.method() !== "GET") throw new Error("Feed must be read-only");
     if (request.headers().apikey !== "sb_publishable_test") throw new Error("Public API key header missing");
