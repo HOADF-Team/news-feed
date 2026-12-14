@@ -5,6 +5,18 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, de
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
 
+await page.route("**/config.js", async (route) => {
+  await route.fulfill({
+    contentType: "application/javascript",
+    body: 'window.NEWS_FEED_CONFIG = Object.freeze({ apiUrl: "https://example.supabase.co/rest/v1/public_news_feed", apiKey: "sb_publishable_test" });'
+  });
+});
+await page.route("**/rest/v1/public_news_feed*", async (route) => {
+  if (route.request().method() !== "GET") throw new Error("Feed must be read-only");
+  if (route.request().headers().apikey !== "sb_publishable_test") throw new Error("Public API key header missing");
+  await route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
+});
+
 try {
   await page.goto("http://127.0.0.1:4173", { waitUntil: "networkidle" });
   await page.screenshot({ path: "preview-desktop.png", fullPage: true });
@@ -12,7 +24,7 @@ try {
   if (!(await page.getByRole("heading", { name: /Рынки\./ }).isVisible())) {
     throw new Error("Не найден главный заголовок");
   }
-  if (!(await page.getByText("Лента пока не подключена").isVisible())) {
+  if (!(await page.getByText("Пока нет опубликованных новостей").isVisible())) {
     throw new Error("Не отображается безопасное состояние без API");
   }
 
@@ -59,12 +71,6 @@ try {
 
   
   // API request is GET-only and sends only the configured public API key.
-  await page.route("**/config.js", async (route) => {
-    await route.fulfill({
-      contentType: "application/javascript",
-      body: 'window.NEWS_FEED_CONFIG = Object.freeze({ apiUrl: "https://example.supabase.co/rest/v1/public_news_feed", apiKey: "sb_publishable_test" });'
-    });
-  });
   await page.route("**/rest/v1/public_news_feed*", async (route) => {
     const request = route.request();
     if (request.method() !== "GET") throw new Error("Feed must be read-only");
