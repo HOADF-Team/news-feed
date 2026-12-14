@@ -4,17 +4,43 @@
   const config = window.NEWS_FEED_CONFIG || {};
   const REFRESH_INTERVAL_MS = 60_000;
   const MAX_ITEMS = 100;
+  const THEME_STORAGE_KEY = "news-feed-theme";
+  const THEMES = ["finance", "light", "dark"];
   const elements = {
     list: document.querySelector("#news-list"),
     status: document.querySelector("#feed-status"),
     count: document.querySelector("#result-count"),
     search: document.querySelector("#search"),
+    theme: document.querySelector("#theme-select"),
     filters: [...document.querySelectorAll("[data-category]")]
   };
 
   let newsItems = [];
   let activeCategory = "all";
   let requestInProgress = false;
+
+  function applyTheme(theme, persist = false) {
+    const selectedTheme = THEMES.includes(theme) ? theme : "finance";
+    document.documentElement.dataset.theme = selectedTheme;
+    if (elements.theme) elements.theme.value = selectedTheme;
+    if (persist) {
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, selectedTheme);
+      } catch {
+        // Theme switching remains functional when browser storage is unavailable.
+      }
+    }
+  }
+
+  function initializeTheme() {
+    let savedTheme = null;
+    try {
+      savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+      // Use the default theme when browser storage is unavailable.
+    }
+    applyTheme(THEMES.includes(savedTheme) ? savedTheme : "finance");
+  }
 
   function setStatus(title, message, kind = "info", countText = "Нет доступных публикаций") {
     elements.status.hidden = false;
@@ -224,6 +250,10 @@
     }
   }
 
+  elements.theme?.addEventListener("change", (event) => {
+    applyTheme(event.target.value, true);
+  });
+
   elements.filters.forEach((button) => {
     button.addEventListener("click", () => {
       activeCategory = button.dataset.category;
@@ -236,6 +266,7 @@
     });
   });
 
+  initializeTheme();
   elements.search.addEventListener("input", render);
   loadNews();
   window.setInterval(loadNews, REFRESH_INTERVAL_MS);
