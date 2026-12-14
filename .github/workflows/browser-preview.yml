@@ -2,7 +2,7 @@ name: Browser preview
 
 on:
   push:
-    branches: ["feat/initial-news-feed"]
+    branches: ["feat/initial-news-feed", "feat/theme-switcher"]
   workflow_dispatch:
 
 permissions:
