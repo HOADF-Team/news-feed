@@ -217,8 +217,13 @@
 
     requestInProgress = true;
     try {
+      const headers = { Accept: "application/json" };
+      if (typeof config.apiKey === "string" && config.apiKey.trim()) {
+        headers.apikey = config.apiKey.trim();
+      }
       const response = await fetch(apiUrl, {
-        headers: { Accept: "application/json" },
+        method: "GET",
+        headers,
         cache: "no-store",
         signal: AbortSignal.timeout(10_000)
       });
