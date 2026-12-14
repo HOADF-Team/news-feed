@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
   color-scheme: dark;
   --bg: #101820;
@@ -20,11 +18,13 @@ body {
   background:
     radial-gradient(ellipse at 82% 0%, rgba(52, 126, 112, .16), transparent 34rem),
     var(--bg);
-  font-family: "DM Sans", sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 button, input { font: inherit; }
 a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:focus:not(:focus-visible), input:focus:not(:focus-visible) { outline: none; }
 
 .topbar {
   height: 76px;
@@ -40,7 +40,7 @@ a { color: inherit; }
   gap: 11px;
   color: var(--text);
   text-decoration: none;
-  font: 800 17px "Manrope", sans-serif;
+  font: 800 17px Inter, ui-sans-serif, system-ui, sans-serif;
   letter-spacing: .08em;
 }
 .brand-mark {
@@ -69,7 +69,7 @@ h1, h2, h3, p { margin-top: 0; }
 h1 {
   max-width: 760px;
   margin-bottom: 20px;
-  font: 800 clamp(38px, 7vw, 66px)/1.08 "Manrope", sans-serif;
+  font: 800 clamp(38px, 7vw, 66px)/1.08 Inter, ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -.055em;
 }
 h1 span { color: var(--accent); }
@@ -90,7 +90,7 @@ h1 span { color: var(--accent); }
   border-bottom: 1px solid var(--line);
 }
 .feed-heading .eyebrow { margin-bottom: 8px; }
-h2 { margin: 0; font: 700 27px "Manrope", sans-serif; letter-spacing: -.035em; }
+h2 { margin: 0; font: 700 27px Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -.035em; }
 .live-indicator { display: inline-flex; align-items: center; gap: 9px; padding-bottom: 5px; color: var(--muted); letter-spacing: .1em; }
 .live-indicator span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(115,224,191,.65); }
 
@@ -131,7 +131,7 @@ h2 { margin: 0; font: 700 27px "Manrope", sans-serif; letter-spacing: -.035em; }
 }
 .status-panel[hidden] { display: none; }
 .status-icon { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-bottom: 16px; border-radius: 12px; color: var(--accent); background: var(--accent-dark); font-size: 21px; }
-.status-panel h3 { margin-bottom: 9px; font: 700 17px "Manrope", sans-serif; }
+.status-panel h3 { margin-bottom: 9px; font: 700 17px Inter, ui-sans-serif, system-ui, sans-serif; }
 .status-panel p { max-width: 470px; margin: 0 auto; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .status-panel[data-kind="error"] .status-icon { color: #ffb6a8; background: #482d2d; }
 .news-list { display: grid; gap: 12px; }
@@ -139,7 +139,7 @@ h2 { margin: 0; font: 700 27px "Manrope", sans-serif; letter-spacing: -.035em; }
 .news-card-top, .news-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .category-tag { color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
 .news-date, .source-name { color: var(--muted); font-size: 11px; }
-.news-title { margin: 15px 0 8px; font: 700 18px/1.45 "Manrope", sans-serif; }
+.news-title { margin: 15px 0 8px; font: 700 18px/1.45 Inter, ui-sans-serif, system-ui, sans-serif; }
 .news-summary { margin: 0 0 20px; color: #a9b7bf; font-size: 13px; line-height: 1.7; }
 .news-card-bottom { padding-top: 14px; border-top: 1px solid rgba(145,162,173,.14); }
 .source-link { color: var(--accent); text-decoration: none; font-size: 11px; font-weight: 700; }
