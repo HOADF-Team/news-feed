@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Актуальные новости финансов и криптовалют с указанием первоисточников.">
+  <title>News Feed — финансы и криптовалюты</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js"></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="News Feed — главная">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>NEWS<span class="brand-accent">FEED</span></span>
+    </a>
+    <span class="topbar-note">ФИНАНСЫ · КРИПТОВАЛЮТЫ</span>
+  </header>
+
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">НОВОСТИ БЕЗ ИНФОРМАЦИОННОГО ШУМА</p>
+      <h1 id="page-title">Рынки. <span>События.</span> Факты.</h1>
+      <p class="intro-copy">Коротко о важных событиях финансового и криптовалютного рынков. У каждой публикации — ссылка на первоисточник.</p>
+    </section>
+
+    <section class="feed-section" aria-label="Новостная лента">
+      <div class="feed-heading">
+        <div>
+          <p class="eyebrow">ПОСЛЕДНИЕ ПУБЛИКАЦИИ</p>
+          <h2>Лента новостей</h2>
+        </div>
+        <span class="live-indicator"><span></span> ОБНОВЛЯЕМАЯ ЛЕНТА</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Фильтр по теме">
+          <button class="filter-button is-active" type="button" data-category="all" aria-pressed="true">Все</button>
+          <button class="filter-button" type="button" data-category="finance" aria-pressed="false">Финансы</button>
+          <button class="filter-button" type="button" data-category="crypto" aria-pressed="false">Криптовалюты</button>
+        </div>
+        <label class="search-box">
+          <span class="sr-only">Поиск по новостям</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Поиск по ленте" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="feed-meta">
+        <span id="result-count">Ожидание подключения</span>
+        <span>Публикации доступны в течение 1 часа</span>
+      </div>
+
+      <div id="feed-status" class="status-panel" role="status" aria-live="polite">
+        <span class="status-icon" aria-hidden="true">↗</span>
+        <h3>Лента пока не подключена</h3>
+        <p>Интерфейс готов. После настройки безопасного публичного API здесь появятся проверенные новости.</p>
+      </div>
+      <div id="news-list" class="news-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>NEWSFEED</span>
+    <span>Материалы принадлежат их первоисточникам. Проверяйте контекст по оригинальной публикации.</span>
+  </footer>
+</body>
+</html>

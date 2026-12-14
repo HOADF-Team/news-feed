@@ -1,0 +1,38 @@
+name: Browser preview
+
+on:
+  push:
+    branches: ["feat/initial-news-feed"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependency
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local preview server
+        run: python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/news-feed-preview.log 2>&1 &
+      - name: Run desktop and mobile browser checks
+        run: node tests/browser-preview.mjs
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-feed-browser-preview
+          path: |
+            preview-desktop.png
+            preview-mobile.png
+          if-no-files-found: warn
+          retention-days: 7
