@@ -217,11 +217,19 @@
 
     requestInProgress = true;
     try {
+      const requestUrl = new URL(apiUrl);
+      requestUrl.searchParams.set(
+        "select",
+        "id,title,summary,category,source_name,source_url,published_at,public_expires_at"
+      );
+      requestUrl.searchParams.set("order", "published_at.desc");
+      requestUrl.searchParams.set("limit", String(MAX_ITEMS));
+
       const headers = { Accept: "application/json" };
       if (typeof config.apiKey === "string" && config.apiKey.trim()) {
         headers.apikey = config.apiKey.trim();
       }
-      const response = await fetch(apiUrl, {
+      const response = await fetch(requestUrl, {
         method: "GET",
         headers,
         cache: "no-store",
