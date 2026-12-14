@@ -56,7 +56,42 @@ try {
   }
   if (errors.length) throw new Error(errors.join("\n"));
 
-  console.log("Browser smoke test passed: themes, persistence, desktop/mobile layout, initial empty state and category filter.");
+
+  
+  // API request is GET-only and sends only the configured public API key.
+  await page.route("**/config.js", async (route) => {
+    await route.fulfill({
+      contentType: "application/javascript",
+      body: 'window.NEWS_FEED_CONFIG = Object.freeze({ apiUrl: "https://example.supabase.co/rest/v1/public_news_feed", apiKey: "sb_publishable_test" });'
+    });
+  });
+  await page.route("**/rest/v1/public_news_feed*", async (route) => {
+    const request = route.request();
+    if (request.method() !== "GET") throw new Error("Feed must be read-only");
+    if (request.headers().apikey !== "sb_publishable_test") throw new Error("Public API key header missing");
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify([{
+        id: "feed-test-1",
+        title: "Тестовая финансовая новость",
+        summary: "Проверка безопасного чтения.",
+        category: "finance",
+        source_name: "Тестовый источник",
+        source_url: "https://publisher.example/news/1",
+        published_at: new Date().toISOString(),
+        public_expires_at: new Date(Date.now() + 30 * 60 * 1000).toISOString()
+      }])
+    });
+  });
+
+  await page.reload({ waitUntil: "networkidle" });
+  if (!(await page.getByText("Тестовая финансовая новость").isVisible())) {
+    throw new Error("Supabase feed response was not rendered");
+  }
+
+  console.log("Browser smoke test passed: themes, persistence, desktop/mobile layout, empty state, filters and mocked read-only feed.");
+
 } finally {
   await browser.close();
 }
